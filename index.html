@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F8DFD" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="けいさんドリル" />
+  <title>けいさんドリル</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Home Screen -->
+    <section id="home-screen" class="screen active" aria-label="ホーム">
+      <header class="home-header">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">🧮</span>
+          <div>
+            <h1>けいさんドリル</h1>
+            <p class="subtitle">たのしく まいにち チャレンジ！</p>
+          </div>
+        </div>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="おとのオンオフ">
+          🔊
+        </button>
+      </header>
+
+      <div class="stats-banner">
+        <div class="stat-pill">
+          <span class="stat-label">⭐ スター</span>
+          <span id="stat-stars" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">✅ といたかず</span>
+          <span id="stat-solved" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">🔥 さいこうコンボ</span>
+          <span id="stat-streak" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="card section-card">
+        <h2 class="section-title">なにを れんしゅうする？</h2>
+        <div class="mode-grid" role="radiogroup" aria-label="けいさんのしゅるい">
+          <button class="mode-btn selected" data-mode="add" type="button">
+            <span class="mode-symbol plus">＋</span>
+            <span class="mode-name">たしざん</span>
+          </button>
+          <button class="mode-btn" data-mode="sub" type="button">
+            <span class="mode-symbol minus">－</span>
+            <span class="mode-name">ひきざん</span>
+          </button>
+          <button class="mode-btn" data-mode="mul" type="button">
+            <span class="mode-symbol mul">×</span>
+            <span class="mode-name">かけざん</span>
+          </button>
+          <button class="mode-btn" data-mode="div" type="button">
+            <span class="mode-symbol div">÷</span>
+            <span class="mode-name">わりざん</span>
+          </button>
+          <button class="mode-btn mode-wide" data-mode="mix" type="button">
+            <span class="mode-symbol mix">🎲</span>
+            <span class="mode-name">ぜんぶミックス！</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card section-card">
+        <h2 class="section-title">むずかしさ</h2>
+        <div class="level-row" role="radiogroup" aria-label="むずかしさ">
+          <button class="level-btn selected" data-level="easy" type="button">
+            🌱 やさしい
+          </button>
+          <button class="level-btn" data-level="normal" type="button">
+            🚀 ふつう
+          </button>
+          <button class="level-btn" data-level="hard" type="button">
+            👑 むずかしい
+          </button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-cta" type="button">
+        スタート！（10もん）
+      </button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="screen" aria-label="もんだい">
+      <header class="quiz-header">
+        <button id="quit-btn" class="ghost-btn" type="button">✕ やめる</button>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="question-counter">1 / 10</span>
+            <span id="combo-badge" class="combo-badge hidden">🔥 2れんぞく！</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="timer-display" class="timer-pill">00:00</div>
+      </header>
+
+      <main class="problem-stage">
+        <div id="problem-card" class="card problem-card">
+          <div id="problem-text" class="problem-text">3 ＋ 5 ＝</div>
+          <div id="answer-box" class="answer-box" aria-live="polite">
+            <span id="answer-value" class="answer-value placeholder">？</span>
+          </div>
+          <div id="feedback-msg" class="feedback-msg" aria-live="assertive"></div>
+        </div>
+      </main>
+
+      <div class="keypad" aria-label="すうじボタン">
+        <button class="key-btn" data-key="7" type="button">7</button>
+        <button class="key-btn" data-key="8" type="button">8</button>
+        <button class="key-btn" data-key="9" type="button">9</button>
+        <button class="key-btn" data-key="4" type="button">4</button>
+        <button class="key-btn" data-key="5" type="button">5</button>
+        <button class="key-btn" data-key="6" type="button">6</button>
+        <button class="key-btn" data-key="1" type="button">1</button>
+        <button class="key-btn" data-key="2" type="button">2</button>
+        <button class="key-btn" data-key="3" type="button">3</button>
+        <button class="key-btn key-clear" data-key="clear" type="button">けす</button>
+        <button class="key-btn" data-key="0" type="button">0</button>
+        <button class="key-btn key-back" data-key="back" type="button" aria-label="ひとつけす">⌫</button>
+        <button id="submit-btn" class="key-btn key-submit" data-key="submit" type="button">
+          こたえあわせ！
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="screen" aria-label="けっか">
+      <div class="card result-card">
+        <div id="result-medal" class="result-medal">🏆</div>
+        <h2 id="result-title" class="result-title">すごい！パーフェクト！</h2>
+        <p id="result-score" class="result-score">10もんちゅう 10もん せいかい！</p>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span class="metric-label">かかったじかん</span>
+            <span id="result-time" class="metric-value">00:25</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">もらったスター</span>
+            <span id="result-stars" class="metric-value">+3 ⭐</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">さいだいコンボ</span>
+            <span id="result-combo" class="metric-value">10</span>
+          </div>
+        </div>
+
+        <div id="review-section" class="review-section hidden">
+          <h3>まちがえた もんだい</h3>
+          <ul id="review-list" class="review-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button id="retry-btn" class="primary-cta" type="button">もういちど！</button>
+          <button id="home-btn" class="secondary-cta" type="button">ホームにもどる</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
