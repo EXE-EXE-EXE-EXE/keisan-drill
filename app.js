@@ -4,6 +4,7 @@
 
   const state = {
     mode: "add",
+    style: "blank",
     level: "easy",
     soundOn: true,
     questions: [],
@@ -40,8 +41,7 @@
   const progressFillEl = document.getElementById("progress-fill");
   const timerDisplayEl = document.getElementById("timer-display");
   const problemCardEl = document.getElementById("problem-card");
-  const problemTextEl = document.getElementById("problem-text");
-  const answerValueEl = document.getElementById("answer-value");
+  const problemEquationEl = document.getElementById("problem-equation");
   const feedbackMsgEl = document.getElementById("feedback-msg");
 
   const resultMedalEl = document.getElementById("result-medal");
@@ -149,13 +149,13 @@
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function generateOneQuestion(mode, level) {
+  function generateOneQuestion(mode, level, style) {
     const ops = ["add", "sub", "mul", "div"];
     const op = mode === "mix" ? ops[randInt(0, ops.length - 1)] : mode;
 
     let a = 0;
     let b = 0;
-    let answer = 0;
+    let result = 0;
     let symbol = "＋";
 
     if (op === "add") {
@@ -170,7 +170,7 @@
         a = randInt(25, 99);
         b = randInt(15, 99);
       }
-      answer = a + b;
+      result = a + b;
     } else if (op === "sub") {
       symbol = "－";
       if (level === "easy") {
@@ -183,7 +183,7 @@
         a = randInt(30, 120);
         b = randInt(12, a - 1);
       }
-      answer = a - b;
+      result = a - b;
     } else if (op === "mul") {
       symbol = "×";
       if (level === "easy") {
@@ -196,24 +196,42 @@
         a = randInt(11, 29);
         b = randInt(2, 9);
       }
-      answer = a * b;
+      result = a * b;
     } else {
       symbol = "÷";
       if (level === "easy") {
         b = randInt(2, 5);
-        answer = randInt(1, 9);
+        result = randInt(1, 9);
       } else if (level === "normal") {
         b = randInt(2, 9);
-        answer = randInt(2, 9);
+        result = randInt(2, 9);
       } else {
         b = randInt(2, 9);
-        answer = randInt(11, 25);
+        result = randInt(11, 25);
       }
-      a = b * answer;
+      a = b * result;
+    }
+
+    const blankPos =
+      style === "blank" ? (randInt(0, 1) === 0 ? "left" : "middle") : "right";
+
+    let answer = result;
+    let text = `${a} ${symbol} ${b} ＝ ？`;
+    if (blankPos === "left") {
+      answer = a;
+      text = `？ ${symbol} ${b} ＝ ${result}`;
+    } else if (blankPos === "middle") {
+      answer = b;
+      text = `${a} ${symbol} ？ ＝ ${result}`;
     }
 
     return {
-      text: `${a} ${symbol} ${b}`,
+      a,
+      b,
+      result,
+      symbol,
+      blankPos,
+      text,
       answer,
     };
   }
@@ -222,10 +240,10 @@
     const list = [];
     let prevText = "";
     for (let i = 0; i < TOTAL_QUESTIONS; i++) {
-      let q = generateOneQuestion(state.mode, state.level);
+      let q = generateOneQuestion(state.mode, state.level, state.style);
       let guard = 0;
       while (q.text === prevText && guard < 10) {
-        q = generateOneQuestion(state.mode, state.level);
+        q = generateOneQuestion(state.mode, state.level, state.style);
         guard++;
       }
       prevText = q.text;
@@ -269,7 +287,15 @@
       comboBadgeEl.classList.add("hidden");
     }
 
-    problemTextEl.textContent = `${q.text} ＝`;
+    const blankSpan = `<span id="inline-blank" class="inline-blank placeholder">？</span>`;
+    if (q.blankPos === "left") {
+      problemEquationEl.innerHTML = `${blankSpan} <span>${q.symbol} ${q.b} ＝ ${q.result}</span>`;
+    } else if (q.blankPos === "middle") {
+      problemEquationEl.innerHTML = `<span>${q.a} ${q.symbol}</span> ${blankSpan} <span>＝ ${q.result}</span>`;
+    } else {
+      problemEquationEl.innerHTML = `<span>${q.a} ${q.symbol} ${q.b} ＝</span> ${blankSpan}`;
+    }
+
     state.input = "";
     renderAnswerInput();
     problemCardEl.classList.remove("correct", "wrong");
@@ -278,12 +304,14 @@
   }
 
   function renderAnswerInput() {
+    const blankEl = document.getElementById("inline-blank");
+    if (!blankEl) return;
     if (state.input === "") {
-      answerValueEl.textContent = "？";
-      answerValueEl.classList.add("placeholder");
+      blankEl.textContent = "？";
+      blankEl.classList.add("placeholder");
     } else {
-      answerValueEl.textContent = state.input;
-      answerValueEl.classList.remove("placeholder");
+      blankEl.textContent = state.input;
+      blankEl.classList.remove("placeholder");
     }
   }
 
@@ -404,7 +432,7 @@
       reviewListEl.innerHTML = "";
       state.mistakes.forEach((m) => {
         const li = document.createElement("li");
-        li.textContent = `${m.text} ＝ ${m.answer}（きみのこたえ: ${m.userVal}）`;
+        li.textContent = `${m.text} → こたえ: ${m.answer}（きみのこたえ: ${m.userVal}）`;
         reviewListEl.appendChild(li);
       });
       reviewSectionEl.classList.remove("hidden");
@@ -422,6 +450,14 @@
       document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("selected"));
       btn.classList.add("selected");
       state.mode = btn.dataset.mode;
+    });
+  });
+
+  document.querySelectorAll(".style-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".style-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.style = btn.dataset.style;
     });
   });
 

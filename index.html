@@ -72,6 +72,18 @@
       </div>
 
       <div class="card section-card">
+        <h2 class="section-title">もんだいの かたち</h2>
+        <div class="style-row" role="radiogroup" aria-label="もんだいのかたち">
+          <button class="style-btn selected" data-style="blank" type="button">
+            ？＋2＝5（あなあき）
+          </button>
+          <button class="style-btn" data-style="normal" type="button">
+            4＋3＝？（ふつう）
+          </button>
+        </div>
+      </div>
+
+      <div class="card section-card">
         <h2 class="section-title">むずかしさ</h2>
         <div class="level-row" role="radiogroup" aria-label="むずかしさ">
           <button class="level-btn selected" data-level="easy" type="button">
@@ -109,9 +121,8 @@
 
       <main class="problem-stage">
         <div id="problem-card" class="card problem-card">
-          <div id="problem-text" class="problem-text">3 ＋ 5 ＝</div>
-          <div id="answer-box" class="answer-box" aria-live="polite">
-            <span id="answer-value" class="answer-value placeholder">？</span>
+          <div id="problem-equation" class="problem-equation" aria-live="polite">
+            <span class="inline-blank placeholder">？</span> ＋ 2 ＝ 5
           </div>
           <div id="feedback-msg" class="feedback-msg" aria-live="assertive"></div>
         </div>

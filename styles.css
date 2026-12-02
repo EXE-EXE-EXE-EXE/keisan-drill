@@ -209,6 +209,29 @@ h1 {
   gap: 8px;
 }
 
+.style-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.style-btn {
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: #f8fbff;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.style-btn.selected {
+  border-color: var(--primary);
+  background: #e6f0ff;
+  box-shadow: 0 3px 0 var(--primary);
+}
+
 .level-btn {
   padding: 11px 6px;
   border-radius: 14px;
@@ -356,27 +379,32 @@ h1 {
   animation: shake 0.3s ease;
 }
 
-.problem-text {
-  font-size: clamp(2rem, 8vw, 2.8rem);
+.problem-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(1.9rem, 7.5vw, 2.6rem);
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
-.answer-box {
-  min-width: 150px;
-  padding: 10px 24px;
-  border-radius: 16px;
+.inline-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 6px 14px;
+  border-radius: 14px;
   border: 3px solid var(--primary);
   background: #f5f9ff;
-}
-
-.answer-value {
-  font-size: clamp(2rem, 8vw, 2.6rem);
-  font-weight: 900;
   color: var(--primary-dark);
+  font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+  font-weight: 900;
 }
 
-.answer-value.placeholder {
+.inline-blank.placeholder {
   color: #9cb3d9;
 }
 

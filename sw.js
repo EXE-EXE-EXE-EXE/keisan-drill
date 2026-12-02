@@ -1,4 +1,4 @@
-const CACHE_NAME = "keisan-drill-v1";
+const CACHE_NAME = "keisan-drill-v2";
 const ASSETS = [
   "./",
   "./index.html",
